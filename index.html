@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stay229 · Téléchargement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0f14;
+      --surface: #161a23;
+      --surface2: #1e2330;
+      --border: rgba(255,255,255,0.07);
+      --border2: rgba(255,255,255,0.13);
+      --text: #f0f2f7;
+      --muted: #8892a4;
+      --blue: #3b82f6;
+      --blue-dark: #1d4ed8;
+      --green: #10b981;
+      --green-dark: #059669;
+      --accent-glow-blue: rgba(59,130,246,0.15);
+      --accent-glow-green: rgba(16,185,129,0.15);
+    }
+
+    body {
+      font-family: 'Sora', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3rem 1.5rem 4rem;
+      background-image:
+        radial-gradient(ellipse 60% 40% at 20% 0%, rgba(59,130,246,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 30% at 80% 10%, rgba(16,185,129,0.06) 0%, transparent 60%);
+    }
+
+    /* HEADER */
+    .header {
+      text-align: center;
+      margin-bottom: 3rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(59,130,246,0.25);
+      color: #93c5fd;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 1.25rem;
+    }
+
+    .badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #3b82f6;
+      animation: pulse 2s ease infinite;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, #f0f2f7 0%, #8892a4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 420px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* CARDS GRID */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 680px;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      transition: border-color 0.2s, transform 0.2s;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .card:nth-child(2) { animation-delay: 0.1s; }
+
+    .card:hover { border-color: var(--border2); transform: translateY(-2px); }
+
+    .card.blue { box-shadow: 0 0 40px var(--accent-glow-blue); }
+    .card.green { box-shadow: 0 0 40px var(--accent-glow-green); }
+
+    .app-icon {
+      width: 64px; height: 64px;
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+    }
+    .app-icon.blue { background: linear-gradient(135deg, #1d4ed8, #3b82f6); }
+    .app-icon.green { background: linear-gradient(135deg, #059669, #10b981); }
+
+    .card-title { font-size: 18px; font-weight: 600; text-align: center; }
+    .card-desc { font-size: 13px; color: var(--muted); text-align: center; }
+
+    /* QR */
+    .qr-container {
+      background: white;
+      border-radius: 14px;
+      padding: 12px;
+      width: 164px; height: 164px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .qr-container canvas,
+    .qr-container img { border-radius: 4px; }
+
+    hr.sep {
+      width: 100%;
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    /* BUTTONS */
+    .btn-dl {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: white;
+      text-decoration: none;
+      transition: opacity 0.15s, transform 0.1s;
+      cursor: pointer;
+    }
+    .btn-dl:hover { opacity: 0.88; transform: scale(0.99); }
+    .btn-dl:active { transform: scale(0.97); }
+    .btn-dl.blue { background: linear-gradient(135deg, #1d4ed8, #3b82f6); }
+    .btn-dl.green { background: linear-gradient(135deg, #059669, #10b981); }
+
+    .btn-copy {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--surface2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      font-family: 'Sora', sans-serif;
+    }
+    .btn-copy:hover { background: rgba(255,255,255,0.06); color: var(--text); }
+    .btn-copy.copied { color: #10b981; border-color: rgba(16,185,129,0.3); }
+
+    /* NOTICE */
+    .notice {
+      max-width: 680px;
+      width: 100%;
+      background: rgba(245,158,11,0.08);
+      border: 1px solid rgba(245,158,11,0.2);
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 13px;
+      color: #fbbf24;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.6;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .notice strong { color: #fde68a; }
+
+    /* FOOTER */
+    footer {
+      margin-top: 3rem;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      opacity: 0.6;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="badge">PRÉ-RELEASE · BÊTA</div>
+    <h1>Stay229 · Téléchargement</h1>
+    <p class="subtitle">Installe l'application directement sur ton Android avant la mise en ligne officielle sur le Play Store.</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card blue">
+      <div class="app-icon blue">🏠</div>
+      <div class="card-title">Stay229</div>
+      <div class="card-desc">Application principale · Utilisateurs</div>
+      <div class="qr-container" id="qr1"></div>
+      <hr class="sep" />
+      <a class="btn-dl blue" href="https://drive.google.com/uc?export=download&id=1vCoSbk3L22hTxqLquS7k68JEGXUWzH-8">
+        ↓ &nbsp;Télécharger l'APK
+      </a>
+      <button class="btn-copy" onclick="copyLink(this, 'https://drive.google.com/uc?export=download&id=1vCoSbk3L22hTxqLquS7k68JEGXUWzH-8')">Copier le lien</button>
+    </div>
+
+    <div class="card green">
+      <div class="app-icon green">🔧</div>
+      <div class="card-title">Stay229 Provider</div>
+      <div class="card-desc">Application prestataires · Pro</div>
+      <div class="qr-container" id="qr2"></div>
+      <hr class="sep" />
+      <a class="btn-dl green" href="https://drive.google.com/uc?export=download&id=1D_DcproH5kO4mBIT3qhqxjYrYkFtq-Xr">
+        ↓ &nbsp;Télécharger l'APK
+      </a>
+      <button class="btn-copy" onclick="copyLink(this, 'https://drive.google.com/uc?export=download&id=1D_DcproH5kO4mBIT3qhqxjYrYkFtq-Xr')">Copier le lien</button>
+    </div>
+
+  </div>
+
+  <div class="notice">
+    <span>⚠️</span>
+    <div>
+      <strong>Avant d'installer :</strong> Active l'option <strong>"Sources inconnues"</strong> (ou "Installer des apps inconnues") dans Paramètres → Sécurité de ton Android.
+    </div>
+  </div>
+
+  <footer>Stay229 · Version bêta · Réservé aux testeurs</footer>
+
+  <script>
+    const url1 = "https://drive.google.com/uc?export=download&id=1vCoSbk3L22hTxqLquS7k68JEGXUWzH-8";
+    const url2 = "https://drive.google.com/uc?export=download&id=1D_DcproH5kO4mBIT3qhqxjYrYkFtq-Xr";
+
+    new QRCode(document.getElementById("qr1"), { text: url1, width: 140, height: 140, correctLevel: QRCode.CorrectLevel.M });
+    new QRCode(document.getElementById("qr2"), { text: url2, width: 140, height: 140, correctLevel: QRCode.CorrectLevel.M });
+
+    function copyLink(btn, url) {
+      navigator.clipboard.writeText(url).then(() => {
+        btn.textContent = "✓ Lien copié !";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = "Copier le lien";
+          btn.classList.remove("copied");
+        }, 2500);
+      });
+    }
+  </script>
+
+</body>
+</html>
